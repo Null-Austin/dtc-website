@@ -7,6 +7,7 @@ import { UnRollCall } from "@/components/blocks/un-roll-call";
 import { ImpactDtc } from "@/components/blocks/impact-dtc";
 import { FaqDtc } from "@/components/blocks/faq-dtc";
 import { FooterDtc } from "@/components/blocks/footer-dtc";
+import { PartnerDtc } from "@/components/blocks/partner-dlc";
 
 export default function LandingPage() {
   return (
@@ -22,6 +23,8 @@ export default function LandingPage() {
         <ImpactDtc />
         <div className="px-6 sm:px-12 lg:px-24"><div className="border-t border-border max-w-[1400px] mx-auto" /></div>
         <FaqDtc />
+        <div className="px-6 sm:px-12 lg:px-24"><div className="border-t border-border max-w-[1400px] mx-auto" /></div>
+        <PartnerDtc />
       </main>
       <FooterDtc />
     </>
