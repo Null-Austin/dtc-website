@@ -9,7 +9,7 @@ import { Highlight } from "@/components/ui/highlight";
 export const metadata: Metadata = {
   title: "Contact · DTC Youth Policy Lab",
   description:
-    "Contact DTC Youth Policy Lab, a youth-led nonprofit think tank. We work with young people, researchers, journalists, educators, and community partners.",
+    "Contact DTC Youth Policy Lab, a youth-led think tank. We work with young people, researchers, journalists, educators, and community partners.",
 };
 
 export default function ContactPage() {

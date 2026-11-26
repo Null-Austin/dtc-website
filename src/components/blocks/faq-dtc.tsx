@@ -13,7 +13,7 @@ if (typeof window !== "undefined") {
 const faqs = [
   {
     question: "What is DTC Youth Policy Lab?",
-    answer: "DTC Youth Policy Lab is a youth-led nonprofit think tank. We research public-interest questions, build tools and databases, and take that work into policy conversations about rights, governance, and digital systems.",
+    answer: "DTC Youth Policy Lab is a youth-led think tank. We research public-interest questions, build tools and databases, and take that work into policy conversations about rights, governance, and digital systems.",
   },
   {
     question: "Who can join?",

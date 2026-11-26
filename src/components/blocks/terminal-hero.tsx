@@ -67,7 +67,7 @@ export function TerminalHero() {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="mt-6 max-w-xl text-base sm:text-lg text-white/85 leading-relaxed font-medium drop-shadow-md"
         >
-          We&apos;re a youth-led nonprofit think tank researching the policies
+          We&apos;re a youth-led think tank researching the policies
           that land on young people&apos;s desks, phones, and lives.{" "}
           <span className="font-serif italic font-normal text-white/95">
             We do the homework.

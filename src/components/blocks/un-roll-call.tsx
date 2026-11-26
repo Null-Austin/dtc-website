@@ -44,7 +44,7 @@ const ENTRIES: RollCallEntry[] = [
     year: "2026",
     venue: "Youth Policy Lab",
     place: "USA-based · international and remote",
-    note: "DTC became a USA-based, remote-first youth-led nonprofit think tank, carrying years of participation into sourced research.",
+    note: "DTC became a USA-based, remote-first youth-led think tank, carrying years of participation into sourced research.",
   },
 ];
 

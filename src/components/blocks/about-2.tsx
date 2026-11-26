@@ -68,7 +68,7 @@ const TIMELINE_DATA: TimelineEntry[] = [
     highlight: "researchers and builders",
     place: "USA-based · international and remote · now",
     description:
-      "DTC became a USA-based, remote-first youth-led nonprofit think tank working internationally. We turn years of youth participation into sourced research and practical work.",
+      "DTC became a USA-based, remote-first youth-led think tank working internationally. We turn years of youth participation into sourced research and practical work.",
     image: "/images/un/ga-hall.jpg",
   },
 ];
