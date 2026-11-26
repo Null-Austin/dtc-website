@@ -56,20 +56,20 @@ const team: TeamMember[] = [
   },
   {
     name: "Hisham Abdul Hafeez Jamali",
-    role: "Publication Head",
+    role: "Co-Chair",
     country: "UAE / Pakistan",
     image: "/images/team/image.png",
     contribution:
       "Leads DTC's publication pipeline, preparing research and policy outputs for release.",
   },
-  {
-    name: "Hunthavi Vipassana",
-    role: "Deputy Head of Publications",
-    country: "India",
-    image: "/images/team/Hunthavi.webp",
-    contribution:
-      "Works with Hisham on DTC's publications and outputs.",
-  },
+  // {
+  //   name: "Hunthavi Vipassana",
+  //   role: "Deputy Head of Publications",
+  //   country: "India",
+  //   image: "/images/team/Hunthavi.webp",
+  //   contribution:
+  //     "Works with Hisham on DTC's publications and outputs.",
+  // },
 ];
 
 function TeamCard({ member, index }: { member: TeamMember; index: number }) {
