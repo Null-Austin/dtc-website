@@ -19,7 +19,7 @@ const ENTRIES: RollCallEntry[] = [
   {
     year: "2022",
     venue: "Internet Governance Forum",
-    place: "Kyoto",
+    place: "Ethiopia IGF",
     note: "The UN IGF Secretariat invited us to establish the Dynamic Teen Coalition, the first teen-led coalition at the Internet Governance Forum.",
   },
   {
