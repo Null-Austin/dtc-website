@@ -1,38 +1,39 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
 import { Highlight } from "@/components/ui/highlight";
 
 const photos = [
   {
-    src: "/images/un/ga-hall.jpg",
+    src: assetUrl("images/un/ga-hall.jpg"),
     alt: "A DTC member inside the United Nations General Assembly Hall in New York",
   },
   {
-    src: "/images/un/hlpf.jpg",
+    src: assetUrl("images/un/hlpf.jpg"),
     alt: "DTC at the High-Level Political Forum on Sustainable Development (ECOSOC), Conference Room 4, UN Headquarters",
   },
   {
-    src: "/images/un/official-meeting.jpg",
+    src: assetUrl("images/un/official-meeting.jpg"),
     alt: "DTC members speaking with a UN official at the United Nations in New York",
   },
   {
-    src: "/images/un/flag-portrait.jpg",
+    src: assetUrl("images/un/flag-portrait.jpg"),
     alt: "A DTC member beside the UN flag and emblem at the United Nations",
   },
   {
-    src: "/images/un/sdg-exhibit.jpg",
+    src: assetUrl("images/un/sdg-exhibit.jpg"),
     alt: "The 17 Sustainable Development Goals on display at the United Nations",
   },
   {
-    src: "/images/un/unga.jpg",
+    src: assetUrl("images/un/unga.jpg"),
     alt: "DTC members at the #UNGA sign at United Nations Headquarters",
   },
   {
-    src: "/images/un/sdg-water.jpg",
+    src: assetUrl("images/un/sdg-water.jpg"),
     alt: "A DTC member with the SDG 14 'Life Below Water' goal at the UN",
   },
   {
-    src: "/images/un/window.jpg",
+    src: assetUrl("images/un/window.jpg"),
     alt: "Looking out over the UN grounds and the New York skyline from inside the building",
   },
 ];

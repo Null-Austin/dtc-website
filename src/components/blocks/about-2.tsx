@@ -1,5 +1,6 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -36,7 +37,7 @@ const TIMELINE_DATA: TimelineEntry[] = [
     place: "Ethiopia",
     description:
       "The Dynamic Teen Coalition was founded in Ethiopia in 2023 and became the first teen-led coalition at the Internet Governance Forum.",
-    image: "/images/un/group.jpg",
+    image: assetUrl("images/un/group.jpg"),
   },
   {
     id: 2,
@@ -47,7 +48,7 @@ const TIMELINE_DATA: TimelineEntry[] = [
     place: "UN events · worldwide",
     description:
       "DTC kept returning to UN events, challenged blanket social-media bans, and built a global database of teen online restrictions, country by country and platform by platform.",
-    image: "/images/un/conf-room.jpg",
+    image: assetUrl("images/un/conf-room.jpg"),
   },
   {
     id: 3,
@@ -58,7 +59,7 @@ const TIMELINE_DATA: TimelineEntry[] = [
     place: "IGF 2025 · Norway",
     description:
       "At IGF 2025 in Norway, DTC asked the Australian government how teen bans affect marginalised youth. That exchange became our paper. We also joined the ECOSOC Youth Forum, HLPF, WSIS+20, and UNGA, and ran the first teen-led Dynamic Coalition session at the IGF in twenty years.",
-    image: "/images/un/hlpf.jpg",
+    image: assetUrl("images/un/hlpf.jpg"),
   },
   {
     id: 4,
@@ -69,7 +70,7 @@ const TIMELINE_DATA: TimelineEntry[] = [
     place: "USA-based · international and remote · now",
     description:
       "DTC became a USA-based, remote-first youth-led think tank working internationally. We turn years of youth participation into sourced research and practical work.",
-    image: "/images/un/ga-hall.jpg",
+    image: assetUrl("images/un/ga-hall.jpg"),
   },
 ];
 

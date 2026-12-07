@@ -59,6 +59,9 @@
 }
 
 :root {
+  --font-dm-sans: "DM Sans";
+  --font-instrument-serif: "Instrument Serif";
+
   /* --- DTC YPL Brand Kit v1.0 - raw brand colors --- */
   --un-blue: #009edb;
   --sky-blue: #7ac4d9;

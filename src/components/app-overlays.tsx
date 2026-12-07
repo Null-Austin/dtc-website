@@ -2,13 +2,16 @@
 
 import "@/lib/dotlottie-init";
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useLocation } from "react-router-dom";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { AnimatePresence, motion } from "motion/react";
 import { flushSync } from "react-dom";
 import { useOverlay } from "@/lib/overlay-context";
+import { assetUrl } from "@/lib/asset-url";
 
-const LOADING_ANIMATION = "/logo/8fd5ec48-1150-11ee-b762-3f6010496ba0.lottie";
+const LOADING_ANIMATION = assetUrl(
+  "logo/8fd5ec48-1150-11ee-b762-3f6010496ba0.lottie",
+);
 const ROUTE_LOADING_KEY = "dtc-route-loading-pending";
 
 function isInternalPageNavigation(anchor: HTMLAnchorElement) {
@@ -26,9 +29,9 @@ function isInternalPageNavigation(anchor: HTMLAnchorElement) {
 }
 
 export function AppOverlays() {
-  const pathname = usePathname();
-  const previousPathRef = useRef<string | null>(null);
-  const bootedRef = useRef(false);
+  const { pathname } = useLocation();
+  const previousPathRef = useRef(pathname);
+  const pendingInitialRouteRef = useRef(false);
   const [isBooting, setIsBooting] = useState(true);
   const { mode, showLoading, hideOverlay } = useOverlay();
 
@@ -54,27 +57,30 @@ export function AppOverlays() {
   }, [showLoading]);
 
   useEffect(() => {
-    if (!bootedRef.current) {
-      bootedRef.current = true;
-      previousPathRef.current = pathname;
-
-      if (sessionStorage.getItem(ROUTE_LOADING_KEY) === "true") {
-        sessionStorage.removeItem(ROUTE_LOADING_KEY);
-        showLoading();
-        const bootTimeout = window.setTimeout(() => setIsBooting(false), 0);
-        const timeout = window.setTimeout(hideOverlay, 900);
-        return () => {
-          window.clearTimeout(bootTimeout);
-          window.clearTimeout(timeout);
-        };
-      }
-
-      const bootTimeout = window.setTimeout(() => setIsBooting(false), 0);
-      return () => window.clearTimeout(bootTimeout);
+    if (sessionStorage.getItem(ROUTE_LOADING_KEY) === "true") {
+      pendingInitialRouteRef.current = true;
+      sessionStorage.removeItem(ROUTE_LOADING_KEY);
     }
 
+    if (pendingInitialRouteRef.current) showLoading();
+    const bootTimeout = window.setTimeout(() => setIsBooting(false), 0);
+    const timeout = pendingInitialRouteRef.current
+      ? window.setTimeout(() => {
+          pendingInitialRouteRef.current = false;
+          hideOverlay();
+        }, 900)
+      : undefined;
+
+    return () => {
+      window.clearTimeout(bootTimeout);
+      if (timeout !== undefined) window.clearTimeout(timeout);
+    };
+  }, [hideOverlay, showLoading]);
+
+  useEffect(() => {
     if (previousPathRef.current === pathname) return;
     previousPathRef.current = pathname;
+    sessionStorage.removeItem(ROUTE_LOADING_KEY);
 
     showLoading();
     const timeout = window.setTimeout(hideOverlay, 850);

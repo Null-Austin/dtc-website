@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Navigation9 from "@/components/blocks/navigation-9";
 import { FooterDtc } from "@/components/blocks/footer-dtc";
 import { WorkDtc } from "@/components/blocks/work-dtc";
@@ -6,12 +5,6 @@ import CTA1 from "@/components/blocks/cta-1";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Highlight } from "@/components/ui/highlight";
 import { RestrictionDatabaseFeature } from "@/components/blocks/restriction-database-feature";
-
-export const metadata: Metadata = {
-  title: "Our Work · DTC Youth Policy Lab",
-  description:
-    "Research, databases, and public-interest projects from DTC Youth Policy Lab. Explore our work on youth participation, public policy, and governance.",
-};
 
 export default function WorkPage() {
   return (

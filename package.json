@@ -2,14 +2,16 @@
   "name": "dtcpolicylab",
   "version": "1.1.0",
   "private": true,
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-static-routes.mjs",
+    "preview": "vite preview",
+    "serve": "vite preview --host 0.0.0.0",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "postinstall": "node -e \"const fs=require('fs'); const path=require('path'); const dir=path.join(process.cwd(),'public','static'); fs.mkdirSync(dir,{recursive:true}); const packageEntry=require.resolve('@lottiefiles/dotlottie-web'); const src=path.join(path.dirname(packageEntry),'dotlottie-player.wasm'); const dst=path.join(dir,'dotlottie-player.wasm'); fs.copyFileSync(src,dst);\"",
-    "testbuild": "npx serve out",
-    "serve": "npx serve out"
+    "testbuild": "vite preview"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
@@ -28,11 +30,11 @@
     "gsap": "^3.15.0",
     "lucide-react": "^1.17.0",
     "motion": "^12.40.0",
-    "next": "^16.4.6",
     "ogl": "^1.0.11",
     "papaparse": "^5.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-router-dom": "^7.0.0",
     "shadcn": "^4.5.0",
     "tailwind-merge": "^3.5.0",
     "three": "^0.183.0",
@@ -43,6 +45,7 @@
     "fast-uri": "3.1.2"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
     "@tailwindcss/postcss": "^4",
     "@types/d3-geo": "^3.1.0",
     "@types/node": "^20",
@@ -52,9 +55,11 @@
     "@types/three": "^0.183.0",
     "@types/topojson-client": "^3.1.5",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-plugin-react-hooks": "^5.2.0",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "typescript-eslint": "^8.0.0",
+    "vite": "^6.0.0",
     "world-atlas": "^2.0.2"
   }
 }

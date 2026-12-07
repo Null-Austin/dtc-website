@@ -1,9 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import Papa from "papaparse";
 import { ExternalLink, RotateCcw, Search } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { assetUrl } from "@/lib/asset-url";
 import {
   CATEGORY_COLORS,
   categoryForStatus,
@@ -13,14 +13,7 @@ import {
   type WorldTopology,
 } from "@/lib/adci-restrictions";
 
-const GlobeScene = dynamic(() => import("./restriction-globe-scene"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full min-h-[360px] items-center justify-center text-sm text-muted-foreground">
-      Preparing the map
-    </div>
-  ),
-});
+const GlobeScene = lazy(() => import("./restriction-globe-scene"));
 
 function parseRecords(csv: string): RestrictionRecord[] {
   const parsed = Papa.parse<Record<string, string>>(csv, {
@@ -64,11 +57,11 @@ export function RestrictionGlobe() {
   useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetch("/data/adci-restrictions.csv").then((response) => {
+      fetch(assetUrl("data/adci-restrictions.csv")).then((response) => {
         if (!response.ok) throw new Error("Could not load the restriction export.");
         return response.text();
       }),
-      fetch("/data/world-110m.json").then((response) => {
+      fetch(assetUrl("data/world-110m.json")).then((response) => {
         if (!response.ok) throw new Error("Could not load the world map.");
         return response.json() as Promise<WorldTopology>;
       }),
@@ -155,13 +148,21 @@ export function RestrictionGlobe() {
               {loadError}
             </div>
           ) : topology ? (
-            <GlobeScene
-              key={resetView}
-              onSelect={setSelectedCode}
-              records={visibleRecords}
-              selectedCode={selectedCode}
-              topology={topology}
-            />
+            <Suspense
+              fallback={
+                <div className="flex h-full min-h-[360px] items-center justify-center text-sm text-muted-foreground">
+                  Preparing the map
+                </div>
+              }
+            >
+              <GlobeScene
+                key={resetView}
+                onSelect={setSelectedCode}
+                records={visibleRecords}
+                selectedCode={selectedCode}
+                topology={topology}
+              />
+            </Suspense>
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
               Loading country data

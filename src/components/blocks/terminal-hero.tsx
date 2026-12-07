@@ -1,11 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { lazy, Suspense } from "react";
 import { motion } from "motion/react";
 
-const FaultyTerminal = dynamic(
+const FaultyTerminal = lazy(
   () => import("@/components/react-bits/faulty-terminal"),
-  { ssr: false },
 );
 
 export function TerminalHero() {
@@ -13,24 +12,26 @@ export function TerminalHero() {
     <section className="relative w-full h-screen overflow-hidden bg-black">
       {/* Terminal background - tinted to UN Blue */}
       <div className="absolute inset-0">
-        <FaultyTerminal
-          scale={1.5}
-          gridMul={[2, 1]}
-          digitSize={1.2}
-          timeScale={0.8}
-          scanlineIntensity={1}
-          glitchAmount={1}
-          flickerAmount={1}
-          noiseAmp={1}
-          chromaticAberration={0}
-          dither={0}
-          curvature={0}
-          tint="#009edb"
-          mouseReact={true}
-          mouseStrength={0.5}
-          pageLoadAnimation={true}
-          brightness={0.42}
-        />
+        <Suspense fallback={null}>
+          <FaultyTerminal
+            scale={1.5}
+            gridMul={[2, 1]}
+            digitSize={1.2}
+            timeScale={0.8}
+            scanlineIntensity={1}
+            glitchAmount={1}
+            flickerAmount={1}
+            noiseAmp={1}
+            chromaticAberration={0}
+            dither={0}
+            curvature={0}
+            tint="#009edb"
+            mouseReact={true}
+            mouseStrength={0.5}
+            pageLoadAnimation={true}
+            brightness={0.42}
+          />
+        </Suspense>
       </div>
 
       {/* Gradient vignette so text pops */}

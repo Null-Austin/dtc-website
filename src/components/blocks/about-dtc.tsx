@@ -2,9 +2,10 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "@/components/ui/image";
+import { Link } from "@/components/ui/link";
 import { useEffect, useRef } from "react";
+import { assetUrl } from "@/lib/asset-url";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -83,7 +84,7 @@ export function AboutDtc() {
           className="relative mb-16 w-full min-h-[220px] aspect-[4/3] overflow-hidden rounded-2xl sm:min-h-[280px] sm:aspect-[16/10] sm:rounded-3xl lg:min-h-[360px] lg:aspect-[2/1] lg:rounded-[2rem]"
         >
           <Image
-            src="/images/un/flags-duo.jpg"
+            src={assetUrl("images/un/flags-duo.jpg")}
             alt="DTC members at the United Nations flag row in New York"
             fill
             sizes="(min-width: 1024px) calc(100vw - 12rem), (min-width: 640px) calc(100vw - 6rem), calc(100vw - 3rem)"

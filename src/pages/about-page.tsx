@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Navigation9 from "@/components/blocks/navigation-9";
 import About7 from "@/components/blocks/about-7";
 import About2 from "@/components/blocks/about-2";
@@ -12,12 +11,6 @@ import { Highlight } from "@/components/ui/highlight";
 import { Features5 } from "@/components/blocks/features-5";
 import { AboutFounders } from "@/components/blocks/about-founders";
 import { YearlyReports } from "@/components/blocks/yearly-reports";
-
-export const metadata: Metadata = {
-  title: "About Us · DTC Youth Policy Lab",
-  description:
-    "DTC Youth Policy Lab is a USA-based, remote-first youth-led think tank working internationally on research, public-interest projects, and policy.",
-};
 
 export default function AboutPage() {
   return (

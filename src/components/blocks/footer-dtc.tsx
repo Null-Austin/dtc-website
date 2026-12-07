@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { Link } from "@/components/ui/link";
+import { Image } from "@/components/ui/image";
 import { Check, Copy } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faInstagram, faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-icons";
+import { assetUrl } from "@/lib/asset-url";
 
 const CONTACT_EMAIL = "hello@dynamicteencoalition.org";
 
@@ -150,7 +151,7 @@ export function FooterDtc() {
           <div className="flex items-center gap-3">
             <div className="relative h-6 w-6 rounded-full overflow-hidden bg-black flex items-center justify-center border border-background/10">
               <Image
-                src="/images/brand/youth-policy-lab-emblem.png"
+                src={assetUrl("images/brand/youth-policy-lab-emblem.png")}
                 alt="DTC Logo"
                 fill
                 className="object-cover"

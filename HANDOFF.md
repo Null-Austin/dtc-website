@@ -2,7 +2,7 @@
 
 ## What is done
 
-All fabricated content has been removed and real media is wired in. The build passes (`npm run build` — all 6 routes, TypeScript clean).
+All fabricated content has been removed and real media is wired in. The build passes (`pnpm build` — all 6 routes; TypeScript is checked with `pnpm typecheck`).
 
 ### Media already processed
 `scripts/process-images.cjs` was run with `sharp` and produced:
@@ -25,11 +25,11 @@ All fabricated content has been removed and real media is wired in. The build pa
 | `components/blocks/outreach-videos.tsx` | "In Motion" video strip | Verified all 5 clips via ffmpeg frames; dropped weak `IMG_3400.mp4` (back-of-head walking shot); relabeled the 4 strong clips with honest, grounded captions; grid changed to `lg:grid-cols-4` |
 | `components/blocks/about-4.tsx` | About page — "What makes us different" | 4 Unsplash URLs → `team/aditya.jpg` (Paid), `un/conf-room.jpg` (Rigorous), `un/sdg-water.jpg` (Specific), `un/unga.jpg` (Grounded) |
 | `components/blocks/research-dtc.tsx` | Homepage — "Research & Policy" panels | 3 Unsplash URLs → `un/hlpf.jpg` (Restriction Database), `un/official-meeting.jpg` (LGBTQ+ Online Safety), `un/ga-hall.jpg` (Platform Governance) |
-| `next.config.ts` | image config | Removed now-unused `images.unsplash.com` remotePattern — no component references Unsplash anymore |
+| `vite.config.ts` | build config | Vite creates the static site; GitHub Pages supplies its repository base path through `VITE_BASE_PATH` |
 
 All four kept video clips are real UN-corridor outreach footage (DTC members handing printed briefs to badged delegates / conversations between sessions). No image is reused across `about-4` and `research-dtc`.
 
-**No remaining stock-media work.** Every used component is on real DTC media. `npm run build` passes (6 routes static, TypeScript clean).
+**No remaining stock-media work.** Every used component is on real DTC media. `pnpm build` passes (6 routes static; run `pnpm typecheck` for TypeScript validation).
 
 > ffmpeg note: it is installed via winget but not on PATH. Full path:
 > `C:\Users\Ahaan\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe`
@@ -55,7 +55,7 @@ All four kept video clips are real UN-corridor outreach footage (DTC members han
 ## Build check
 
 ```bash
-npm run build
+pnpm build
 ```
 
-Should produce: all 6 routes static, TypeScript clean, no errors. If it breaks, check for stray Unsplash `remotePatterns` — the `next.config.ts` only whitelists `images.unsplash.com`; once all Unsplash URLs are gone from used components, that entry can be removed.
+Should produce: the homepage, five route entry points, `404.html`, `humans.txt`, and `sitemap.xml`. If it breaks, check `scripts/copy-static-routes.mjs` and public asset paths.

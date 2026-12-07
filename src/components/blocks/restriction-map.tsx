@@ -1,5 +1,6 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
@@ -82,8 +83,8 @@ export function RestrictionMap() {
     (async () => {
       try {
         const [csvText, topo] = await Promise.all([
-          fetch("/data/restrictions.csv").then((r) => r.text()),
-          fetch("/data/world-110m.json").then(
+          fetch(assetUrl("data/restrictions.csv")).then((r) => r.text()),
+          fetch(assetUrl("data/world-110m.json")).then(
             (r) => r.json() as Promise<WorldTopology>,
           ),
         ]);

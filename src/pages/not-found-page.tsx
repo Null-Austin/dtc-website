@@ -4,7 +4,7 @@ import Navigation9 from "@/components/blocks/navigation-9";
 import { FooterDtc } from "@/components/blocks/footer-dtc";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Highlight } from "@/components/ui/highlight";
-import Link from "next/link";
+import { Link } from "@/components/ui/link";
 
 export default function NotFoundPage() {
   return (

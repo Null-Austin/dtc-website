@@ -1,5 +1,6 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
 import { useCallback, useRef } from "react";
 import { Highlight } from "@/components/ui/highlight";
 
@@ -35,14 +36,13 @@ function YouTubeCard({ label, embedUrl }: { label: string; embedUrl: string }) {
     </div>
   );
 }
-
 // Real clips from /public/videos - captured moments of DTC distributing its
 // printed briefs and engaging delegates at the UN, not staged productions.
 const videos = [
   { kind: "youtube", label: "Making the case in person", embedUrl: "https://www.youtube.com/embed/7NsyYwT0-E4?rel=0&modestbranding=1&playsinline=1" },
   { kind: "youtube", label: "At the hackathon", embedUrl: youtubeEmbed },
-  { src: "/videos/IMG_3426.mp4", label: "Hisham at the UN" },
-  { src: "/videos/IMG_3428.mp4", label: "Hisham in conversation" },
+  { src: assetUrl("videos/IMG_3426.mp4"), label: "Hisham at the UN" },
+  { src: assetUrl("videos/IMG_3428.mp4"), label: "Hisham in conversation" },
 ];
 
 export function OutreachVideos() {

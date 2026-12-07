@@ -1,5 +1,6 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Highlight } from "@/components/ui/highlight";
@@ -17,13 +18,13 @@ const founders: Founder[] = [
     name: "Pyrate Ruby Passell",
     role: "DTC founder",
     location: "Australia / United States",
-    image: "/images/team/pyratepic.webp",
+    image: assetUrl("images/team/pyratepic.webp"),
   },
   {
     name: "Stacy Gildenston",
     role: "DTC founder",
     location: "Australia / United States",
-    image: "/images/team/stacypic.webp",
+    image: assetUrl("images/team/stacypic.webp"),
     imagePosition: "50% 22%",
   },
 ];

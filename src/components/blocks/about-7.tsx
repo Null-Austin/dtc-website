@@ -1,5 +1,6 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
 import { motion } from "motion/react";
 import { Highlight } from "@/components/ui/highlight";
 
@@ -18,7 +19,7 @@ const team: TeamMember[] = [
     name: "Aditya Majumdar",
     role: "Executive Director",
     country: "United States",
-    image: "/images/team/aditya.jpg",
+    image: assetUrl("images/team/aditya.jpg"),
     contribution:
       "Built the global database documenting social-media bans affecting teens and led IGF advocacy challenging blanket teen bans with national representatives.",
   },
@@ -26,7 +27,7 @@ const team: TeamMember[] = [
     name: "Jasper Tay",
     role: "Research & Web",
     country: "Singapore",
-    image: "/images/team/jasper.jpg",
+    image: assetUrl("images/team/jasper.jpg"),
     contribution:
       "Authored a comprehensive study of ageism across the IGF's National and Regional Initiatives (NRIs) and led DTC's website development.",
   },
@@ -34,7 +35,7 @@ const team: TeamMember[] = [
     name: "Ahaan Nigam",
     role: "Research, Data & Web Design",
     country: "United States",
-    image: "/images/team/ahaan.jpg",
+    image: assetUrl("images/team/ahaan.jpg"),
     contribution:
       "Does discrimination case-finding and data structuring across DTC's restriction and ageism research, plus website UX/UI design.",
   },
@@ -42,7 +43,7 @@ const team: TeamMember[] = [
     name: "Tejas Karusala",
     role: "Technical & Infrastructure",
     country: "United States",
-    image: "/images/team/tejas.jpg",
+    image: assetUrl("images/team/tejas.jpg"),
     contribution:
       "Handles technical testing, applied work, and website functionality and improvements.",
   },
@@ -50,7 +51,7 @@ const team: TeamMember[] = [
     name: "Lương Long Giang",
     role: "Outreach & Community",
     country: "Vietnam / United States",
-    image: "/images/team/tini.jpg",
+    image: assetUrl("images/team/tini.jpg"),
     contribution:
       "Supports DTC's outreach and work with young people and collaborators.",
   },
@@ -58,7 +59,7 @@ const team: TeamMember[] = [
     name: "Hisham Abdul Hafeez Jamali",
     role: "Co-Chair",
     country: "UAE / Pakistan",
-    image: "/images/team/image.png",
+    image: assetUrl("images/team/image.png"),
     contribution:
       "Leads DTC's publication pipeline, preparing research and policy outputs for release.",
   },
@@ -66,7 +67,6 @@ const team: TeamMember[] = [
   //   name: "Hunthavi Vipassana",
   //   role: "Deputy Head of Publications",
   //   country: "India",
-  //   image: "/images/team/Hunthavi.webp",
   //   contribution:
   //     "Works with Hisham on DTC's publications and outputs.",
   // },

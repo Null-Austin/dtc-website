@@ -1,16 +1,9 @@
-import type { Metadata } from "next";
 import Navigation9 from "@/components/blocks/navigation-9";
 import { FooterDtc } from "@/components/blocks/footer-dtc";
 import { ContactUsDtc } from "@/components/blocks/contact-us-dtc";
 import CTA1 from "@/components/blocks/cta-1";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Highlight } from "@/components/ui/highlight";
-
-export const metadata: Metadata = {
-  title: "Contact · DTC Youth Policy Lab",
-  description:
-    "Contact DTC Youth Policy Lab, a youth-led think tank. We work with young people, researchers, journalists, educators, and community partners.",
-};
 
 export default function ContactPage() {
   return (

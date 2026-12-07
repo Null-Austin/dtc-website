@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "@/components/ui/image";
+import { Link } from "@/components/ui/link";
 import { motion, AnimatePresence } from "motion/react";
 import { Home, Users, Briefcase, Handshake, Mail, Menu, X } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { useLocation } from "react-router-dom";
 import { useOverlay } from "@/lib/overlay-context";
+import { assetUrl } from "@/lib/asset-url";
 
 const navLinks = [
   { label: "Home", href: "/", icon: Home },
@@ -17,7 +18,8 @@ const navLinks = [
 ];
 
 export default function Navigation9() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
+  const activePath = pathname.replace(/\/+$/, "") || "/";
   const [open, setOpen] = useState(false);
   const { isOverlayOpen } = useOverlay();
 
@@ -46,7 +48,7 @@ export default function Navigation9() {
             >
               <div className="relative h-8 w-8 sm:h-9 sm:w-9 rounded-full overflow-hidden border border-neutral-700 bg-black shrink-0">
                 <Image
-                  src="/images/brand/youth-policy-lab-emblem.png"
+                  src={assetUrl("images/brand/youth-policy-lab-emblem.png")}
                   alt="DTC Logo"
                   fill
                   className="object-cover"
@@ -62,7 +64,7 @@ export default function Navigation9() {
             <div className="hidden md:flex items-center gap-1 sm:gap-2">
               {navLinks.map((link) => {
                 const Icon = link.icon;
-                const isActive = pathname === link.href;
+                const isActive = activePath === link.href;
                 return (
                   <Link
                     key={link.label}
@@ -101,7 +103,7 @@ export default function Navigation9() {
                 className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white hover:bg-neutral-100 text-black text-xs sm:text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Image
-                  src="/logo/Discord-Symbol-Black.png"
+                  src={assetUrl("logo/Discord-Symbol-Black.png")}
                   alt="Discord logo"
                   width={14}
                   height={14}

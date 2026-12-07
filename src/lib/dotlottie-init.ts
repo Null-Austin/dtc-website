@@ -1,6 +1,7 @@
 "use client";
 
 import { setWasmUrl } from "@lottiefiles/dotlottie-react";
+import { assetUrl } from "@/lib/asset-url";
 
 let initialized = false;
 
@@ -8,7 +9,7 @@ let initialized = false;
 export function initDotLottieWasm() {
   if (initialized || typeof window === "undefined") return;
   initialized = true;
-  setWasmUrl("/static/dotlottie-player.wasm");
+  setWasmUrl(assetUrl("static/dotlottie-player.wasm"));
 }
 
 initDotLottieWasm();

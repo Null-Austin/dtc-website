@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { Highlight } from "@/components/ui/highlight";
 
 /**
@@ -49,8 +48,6 @@ const ENTRIES: RollCallEntry[] = [
 ];
 
 export function UnRollCall() {
-  const reduce = useReducedMotion();
-
   return (
     <section
       id="roll-call"
@@ -70,7 +67,7 @@ export function UnRollCall() {
         </p>
 
         <ol className="mt-14 space-y-0">
-          {ENTRIES.map((e, i) => (
+          {ENTRIES.map((e) => (
             <li
               key={`${e.year}-${e.venue}`}
               className="group grid grid-cols-1 gap-4 border-t border-border py-8 sm:grid-cols-[minmax(0,9rem)_1fr] sm:gap-10 last:border-b"

@@ -1,5 +1,7 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
+
 export function RestrictionDatabaseLotties() {
   return (
     <div className="relative min-h-[320px] sm:min-h-[400px] lg:min-h-[480px] border-t lg:border-t-0 lg:border-l border-border/70 overflow-hidden">
@@ -8,7 +10,7 @@ export function RestrictionDatabaseLotties() {
         aria-hidden
       />
       <img
-        src="/images/un/sdg-exhibit.jpg"
+        src={assetUrl("images/un/sdg-exhibit.jpg")}
         alt="Global Teen Restriction Database visualization"
         className="absolute inset-0 h-full w-full object-cover"
       />

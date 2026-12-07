@@ -2,9 +2,10 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "@/components/ui/image";
+import { Link } from "@/components/ui/link";
 import { useEffect, useRef } from "react";
+import { assetUrl } from "@/lib/asset-url";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -108,7 +109,7 @@ export function ImpactDtc() {
           <div className="row-span-2 flex flex-col gap-4">
             <div className="relative flex-1 w-full overflow-hidden rounded-2xl">
               <Image
-                src="/images/un/window.jpg"
+                src={assetUrl("images/un/window.jpg")}
                 alt="Looking out over the UN grounds and New York skyline from inside the United Nations"
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
@@ -117,7 +118,7 @@ export function ImpactDtc() {
             </div>
             <div className="relative flex-1 w-full overflow-hidden rounded-2xl">
               <Image
-                src="/images/un/Wittner-article109.png"
+                src={assetUrl("images/un/Wittner-article109.png")}
                 alt="DTC members meeting a UN official at United Nations Headquarters"
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"

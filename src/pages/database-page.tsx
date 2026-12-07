@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
 import Navigation9 from "@/components/blocks/navigation-9";
 import { FooterDtc } from "@/components/blocks/footer-dtc";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { RestrictionGlobe } from "@/components/blocks/restriction-globe";
-
-export const metadata: Metadata = {
-  title: "Global Teen Restriction Database · DTC Youth Policy Lab",
-  description:
-    "Explore country-level policies and proposals affecting young people's access to social media.",
-};
 
 export default function DatabasePage() {
   return (

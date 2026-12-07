@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 /* eslint-disable */
 import { motion, AnimatePresence } from "motion/react";
 import { useOverlay } from "@/lib/overlay-context";
-import { usePathname } from "next/navigation";
+import { useLocation } from "react-router-dom";
 
 const sections = [
   { id: "hero", label: "Home" },
@@ -24,15 +24,16 @@ const menuItems = [
 ];
 
 function getActiveLabelFromPathname(pathname: string): string {
-  if (pathname === "/about") return "About Us";
-  if (pathname === "/work") return "Our Work";
-  if (pathname === "/contact") return "Contact";
+  const routePath = pathname.replace(/\/+$/, "") || "/";
+  if (routePath === "/about") return "About Us";
+  if (routePath === "/work") return "Our Work";
+  if (routePath === "/contact") return "Contact";
   return "Home";
 }
 
 export function HeaderDtc() {
-  const pathname = usePathname();
-  const isHomepage = pathname === "/";
+  const { pathname } = useLocation();
+  const isHomepage = pathname === "/" || pathname === "";
 
   const [scrollActiveSection, setScrollActiveSection] = useState("Home");
   const [isMenuOpen, setIsMenuOpen] = useState(false);

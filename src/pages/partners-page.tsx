@@ -1,16 +1,9 @@
 
-import type { Metadata } from "next";
 import Navigation9 from "@/components/blocks/navigation-9";
 import { FooterDtc } from "@/components/blocks/footer-dtc";
 import { PartnersPage } from "@/components/blocks/partners-page";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import CTA1 from "@/components/blocks/cta-1";
-
-export const metadata: Metadata = {
-  title: "Partners · DTC Youth Policy Lab",
-  description:
-    "Organizations DTC Youth Policy Lab collaborates with on research, outreach, and policy work.",
-};
 
 export default function Partners() {
   return (

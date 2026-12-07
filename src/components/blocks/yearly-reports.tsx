@@ -1,5 +1,6 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
 import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { Highlight } from "@/components/ui/highlight";
@@ -19,21 +20,21 @@ export const yearlyReports: YearlyReport[] = [
     year: "2025",
     description: "UN briefings, wider international work, and the Global Teen Restriction Database.",
     href: "https://drive.google.com/file/d/1YFORMClMFQcPXVIfR0WmGsIrE667TXy3/view?usp=sharing",
-    image: "/images/un/group.jpg",
+    image: assetUrl("images/un/group.jpg"),
     imagePosition: "50% 40%",
   },
   {
     year: "2024",
     description: "Audits of international governance bodies and digital-rights mapping.",
     href: "",
-    image: "/images/un/ga-hall.jpg",
+    image: assetUrl("images/un/ga-hall.jpg"),
     imagePosition: "50% 35%",
   },
   {
     year: "2023",
     description: "Our launch and early policy frameworks from IGF Kyoto.",
     href: "",
-    image: "/images/un/hlpf.jpg",
+    image: assetUrl("images/un/hlpf.jpg"),
     imagePosition: "58% 32%",
   },
 ];
@@ -43,7 +44,6 @@ function ReportCard({ report, index }: { report: YearlyReport; index: number }) 
 
   const content = (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={report.image}
         alt=""

@@ -1,5 +1,6 @@
 "use client";
 
+import { assetUrl } from "@/lib/asset-url";
 import {
   motion,
   useMotionValue,
@@ -13,7 +14,7 @@ const backgroundCards = [
   {
     id: 1,
     image:
-      "/images/team/aditya.jpg",
+      assetUrl("images/team/aditya.jpg"),
     x: "10%",
     y: "12%",
     rotation: -12,
@@ -24,7 +25,7 @@ const backgroundCards = [
   {
     id: 2,
     image:
-      "/images/team/jasper.jpg",
+      assetUrl("images/team/jasper.jpg"),
     x: "70%",
     y: "10%",
     rotation: 8,
@@ -35,7 +36,7 @@ const backgroundCards = [
   {
     id: 3,
     image:
-      "/images/team/tini.jpg",
+      assetUrl("images/team/tini.jpg"),
     x: "30%",
     y: "40%",
     rotation: 15,
@@ -46,7 +47,7 @@ const backgroundCards = [
   {
     id: 4,
     image:
-      "/images/team/tejas.jpg",
+      assetUrl("images/team/tejas.jpg"),
     x: "75%",
     y: "67%",
     rotation: -8,
@@ -57,7 +58,7 @@ const backgroundCards = [
   {
     id: 5,
     image:
-      "/images/team/ahaan.jpg",
+      assetUrl("images/team/ahaan.jpg"),
     x: "55%",
     y: "37%",
     rotation: -12,
@@ -68,7 +69,7 @@ const backgroundCards = [
   {
     id: 6,
     image:
-      "/images/un/unga.jpg",
+      assetUrl("images/un/unga.jpg"),
     x: "8%",
     y: "67%",
     rotation: -15,

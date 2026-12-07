@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/ui/link";
 import Features6 from "@/components/blocks/features-6";
 
 const DISCORD_INVITE_URL = "https://discord.gg/EGg4jpP4Sk";

@@ -1,5 +1,6 @@
 node_modules
 .next
+dist
 .DS_Store
 .env.local
 .env.development.local
@@ -7,4 +8,3 @@ node_modules
 .env.production.local
 out
 tsconfig.tsbuildinfo
-next-env.d.ts
