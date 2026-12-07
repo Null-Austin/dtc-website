@@ -46,7 +46,7 @@ export default function AboutPage() {
         <About2 displayNavigation={true} />
 
         {/* What makes us different */}
-        <About4 />
+        {/* <About4 /> */}
 
         {/* Founders */}
         <AboutFounders />
