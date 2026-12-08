@@ -91,7 +91,7 @@ export function TerminalHero() {
             Work With Us
           </a>
           <a
-            href="#research"
+            href="/work"
             className="rounded-full border border-white/30 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white/20"
           >
             Read Our Work
