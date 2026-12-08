@@ -57,13 +57,13 @@ export function AboutField() {
           {photos.map((photo, i) => (
             <div
               key={i}
-              className="mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-muted"
+              className="group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-muted"
             >
               <img
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"
-                className="w-full h-auto object-cover"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
           ))}
